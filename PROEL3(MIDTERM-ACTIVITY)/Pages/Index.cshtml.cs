@@ -1,37 +1,42 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using PROEL3_MIDTERM_ACTIVITY_.Data;
+using PROEL3_MIDTERM_ACTIVITY_.Services;
 
 namespace PROEL3_MIDTERM_ACTIVITY_.Pages
 {
     public class IndexModel : PageModel
     {
         private readonly ILogger<IndexModel> _logger;
+        private readonly IAuthService _authService;
 
         [BindProperty]
-        public string Email { get; set; }
+        public string Email { get; set; } = string.Empty;
 
         [BindProperty]
-        public string Password { get; set; }
+        public string Password { get; set; } = string.Empty;
 
-        public string ErrorMessage { get; set; }
-        public string SuccessMessage { get; set; }
+        public string? ErrorMessage { get; set; }
+        public string? SuccessMessage { get; set; }
 
-        public IndexModel(ILogger<IndexModel> logger)
+        public IndexModel(ILogger<IndexModel> logger, IAuthService authService)
         {
             _logger = logger;
+            _authService = authService;
         }
 
         public void OnGet()
         {
-            // Page loads
+            // Check if user is already logged in
+            var userEmail = HttpContext.Session.GetString("UserEmail");
+            if (!string.IsNullOrEmpty(userEmail))
+            {
+                Response.Redirect("/LandingPage");
+            }
         }
 
-        public IActionResult OnPost()
+        public async Task<IActionResult> OnPostAsync()
         {
-            // Simple hardcoded credentials (for demonstration only)
-            string validEmail = "admin@example.com";
-            string validPassword = "password123";
-
             // Check if fields are empty
             if (string.IsNullOrEmpty(Email) || string.IsNullOrEmpty(Password))
             {
@@ -39,22 +44,26 @@ namespace PROEL3_MIDTERM_ACTIVITY_.Pages
                 return Page();
             }
 
-            // Validate credentials
-            if (Email == validEmail && Password == validPassword)
+            // Validate credentials using database
+            var user = await _authService.AuthenticateAsync(Email, Password);
+
+            if (user != null)
             {
-                // Login successful
-                SuccessMessage = "Login successful! Welcome back.";
+                // Login successful - store user info in session
+                HttpContext.Session.SetString("UserEmail", user.Email);
+                HttpContext.Session.SetString("UserName", $"{user.FirstName} {user.LastName}".Trim());
+                HttpContext.Session.SetInt32("UserId", user.Id);
 
-                // Optional: Store user session or redirect
-                // HttpContext.Session.SetString("UserEmail", Email);
-                // return RedirectToPage("/Privacy"); // Redirect to another page
+                _logger.LogInformation("User {Email} logged in successfully", user.Email);
 
-                return Page();
+                // Redirect to landing page
+                return RedirectToPage("/LandingPage");
             }
             else
             {
                 // Login failed
                 ErrorMessage = "Invalid email or password. Please try again.";
+                _logger.LogWarning("Failed login attempt for email: {Email}", Email);
                 return Page();
             }
         }

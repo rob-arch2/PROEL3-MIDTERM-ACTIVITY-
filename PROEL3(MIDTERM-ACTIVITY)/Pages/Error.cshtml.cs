@@ -24,5 +24,4 @@ namespace PROEL3_MIDTERM_ACTIVITY_.Pages
             RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier;
         }
     }
-
 }
