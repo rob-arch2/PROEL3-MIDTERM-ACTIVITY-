@@ -1,0 +1,88 @@
+html {
+    font-size: 14px;
+    position: relative;
+    min-height: 100%;
+}
+
+@media (min-width: 768px) {
+    html {
+        font-size: 16px;
+    }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+    box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+body {
+    margin: 0;
+    padding: 25px 50px 25px 50px;
+}
+
+header{
+    padding: 10px;
+}
+
+.container {
+    margin: 0px;
+    padding: 0;
+    max-width: 100%;
+}
+
+.main-nav {
+    border-radius: 14px;
+    border-bottom: 2px solid black;
+    margin-bottom: 0px;
+    width: 100%;
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 10vh;
+    width: 100%;
+    padding: 10px 30px;
+}
+
+.navbar-brand {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: black;
+}
+
+.navbar-brand:hover {
+    color: black;
+}
+
+.nav-redirect {
+    display: flex;
+    align-items: center;
+    height: 100%;
+}
+
+.button-group {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    gap: 20px;
+    align-items: center;
+}
+
+.nav-item {
+    display: inline-block;
+}
+
+.nav-link {
+    color: black;
+    padding: 8px 16px;
+    border-radius: 4px;
+    transition: background-color 0.3s ease;
+    display: block;
+}
+
+.nav-link:hover {
+    background-color: lightgrey;
+    color: black;
+}

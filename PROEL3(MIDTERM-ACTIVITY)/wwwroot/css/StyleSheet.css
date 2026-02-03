@@ -1,0 +1,107 @@
+﻿.main-container {
+    border-color: black;
+    stroke: black;
+    display: inline-flex;
+    flex-direction: row;
+    gap: 3px;
+    padding: 0px 10px 0px 10px;
+    width: 100%;
+}
+
+.right-container {
+    height: 90vh;
+    width: 50%;
+    border: 2px solid black;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 20px;
+}
+
+.right-container a{
+    width: inherit;
+    font-size: 12px;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-content: center;
+    color: dimgray;
+}
+
+    .right-container a:hover {
+        width: inherit;
+        font-size: 12px;
+        text-align: center;
+        display: flex;
+        justify-content: center;
+        align-content: center;
+        color: dimgray;
+    }
+
+.left-container {
+    height: 90vh;
+    width: 50%;
+    padding: 52px;
+    border: 3px solid black;
+    border-radius: 20px;
+    background-image: url('../resources/line.jfif');
+    background-size: cover;
+    background-position: left;
+    background-repeat: no-repeat;
+}
+
+.login {
+    margin: 20px;
+    padding: 20px;
+    height: 300px;
+    width: 400px;
+    gap: 10px;
+    align-items: center;
+    margin: 12px;
+}
+
+.line {
+    display: flex;
+    align-content: center;
+    justify-content: center;
+    width: inherit;
+    margin: 60px 0px;
+}
+
+.line hr{
+    background-color: black;
+    border: 1px solid black;
+    flex-grow:1;
+    width: inherit;
+    margin: 12px;
+}
+
+.Loginbtn {
+    background-color: black;
+    color: white;
+    border-radius: 12px;
+    border: 1px solid black;
+    height: 40px;
+    width: inherit;
+    font-weight: 100;
+    letter-spacing: 3px;
+}
+
+.field {
+    border-radius: 6px;
+    height: 45px;
+    width: inherit;
+    border: 1px solid black;
+    margin-bottom: 12px;
+    padding: 12px;
+}
+.showpass {
+    margin-bottom: 8px;
+    display: flex;
+    gap:8px;
+    justify-content: right;
+    width: inherit;
+    color: black;
+}
+
+
